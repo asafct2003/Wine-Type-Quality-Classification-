@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wine Quality Prediction</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #8e0e00, #1f1c18);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 26px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ff4b2b;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background: #ff3a1a;
+            transform: scale(1.02);
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffeaa7;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Wine Quality Prediction 🍷</h2>
+    <form action="/predict" method="POST">
+        <input type="text" name="fixed_acidity" placeholder="Fixed Acidity" required>
+        <input type="text" name="volatile_acidity" placeholder="Volatile Acidity" required>
+        <input type="text" name="citric_acid" placeholder="Citric Acid" required>
+        <input type="text" name="residual_sugar" placeholder="Residual Sugar" required>
+        <input type="text" name="chlorides" placeholder="Chlorides" required>
+        <input type="text" name="free_sulfur_dioxide" placeholder="Free Sulfur Dioxide" required>
+        <input type="text" name="total_sulfur_dioxide" placeholder="Total Sulfur Dioxide" required>
+        <input type="text" name="density" placeholder="Density" required>
+        <input type="text" name="pH" placeholder="pH Level" required>
+        <input type="text" name="sulphates" placeholder="Sulphates" required>
+        <input type="text" name="alcohol" placeholder="Alcohol %" required>
+        <button type="submit">Predict Quality</button>
+    </form>
+
+    {% if prediction_text %}
+    <div class="result">
+        {{ prediction_text }}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
