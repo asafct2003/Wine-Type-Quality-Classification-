@@ -2,32 +2,33 @@ from flask import Flask, render_template, request
 import pickle
 import numpy as np
 
-# Load saved model and scaler
-model = pickle.load(open("wine_model.pkl", "rb"))
-scaler = pickle.load(open("scaler.pkl", "rb"))
+# load saved model and scaler (type classifier)
+model = pickle.load(open("wine_type_model.pkl", "rb"))
+scaler = pickle.load(open("wine_type_scaler.pkl", "rb"))
 
 app = Flask(__name__)
 
-@app.route('/')
+@app.route("/")
 def home():
-    return render_template('index.html')
+    return render_template("index.html")
 
-@app.route('/predict', methods=['POST'])
+@app.route("/predict", methods=["POST"])
 def predict():
-    # Get all input values from form
-    values = [float(x) for x in request.form.values()]
+    # order MUST match the form fields below
+    fields = [
+        "fixed_acidity","volatile_acidity","citric_acid","residual_sugar",
+        "chlorides","free_sulfur_dioxide","total_sulfur_dioxide","density",
+        "pH","sulphates","alcohol","quality"
+    ]
+    values = [float(request.form.get(k)) for k in fields]
+    arr = np.array(values).reshape(1, -1)
 
-    # Convert to numpy array and reshape
-    final_input = np.array(values).reshape(1, -1)
+    # scale + predict
+    arr_sc = scaler.transform(arr)
+    pred = model.predict(arr_sc)[0]     # 1 = white, 0 = red
+    label = "White Wine 🍷" if pred == 1 else "Red Wine 🍷"
 
-    # Scale input
-    final_input = scaler.transform(final_input)
-
-    # Make prediction
-    output = model.predict(final_input)[0]
-
-    result = "Good Quality Wine 🍷" if output == 1 else "Bad Quality Wine ❌"
-    return render_template('index.html', prediction_text=result)
+    return render_template("index.html", prediction_text=label)
 
 if __name__ == "__main__":
     app.run(debug=True)

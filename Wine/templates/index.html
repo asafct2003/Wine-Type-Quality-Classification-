@@ -3,97 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wine Quality Prediction</title>
-
+    <title>Wine Type Predictor</title>
     <style>
         body {
+            font-family: 'Poppins', sans-serif;
+            background: #2c1a1a; /* deep wine color */
+            color: #f8f1e7;
             margin: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(to right, #8e0e00, #1f1c18);
-            color: #fff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
+            padding: 0;
         }
-
-        .container {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 40px;
-            border-radius: 15px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            width: 400px;
+        .navbar {
+            background: linear-gradient(to right, #4a0e0e, #360909);
+            color: #d4af37;
+            padding: 15px;
             text-align: center;
-        }
-
-        h2 {
-            margin-bottom: 20px;
-            font-size: 26px;
-            text-transform: uppercase;
+            font-size: 22px;
+            font-weight: bold;
             letter-spacing: 1px;
         }
-
-        input[type="text"] {
-            width: 100%;
-            padding: 10px;
-            margin: 8px 0;
-            border: none;
-            border-radius: 8px;
+        .container {
+            width: 40%;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(6px);
+        }
+        h2 {
+            color: #d4af37; /* metallic gold wine label style */
+            text-align: center;
+        }
+        label {
+            color: #e6d5c3;
+            display: block;
+            margin-bottom: 5px;
             font-size: 14px;
         }
-
-        button {
+        input {
             width: 100%;
-            padding: 12px;
-            background: #ff4b2b;
-            border: none;
-            color: white;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: bold;
+            padding: 10px;
+            background: #3b2424;
+            color: #fff;
+            border: 1px solid #5c2b2b;
             border-radius: 8px;
-            transition: 0.3s ease;
+            margin-bottom: 15px;
         }
-
-        button:hover {
-            background: #ff3a1a;
-            transform: scale(1.02);
+        input:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 5px #d4af37;
         }
-
-        .result {
-            margin-top: 20px;
-            font-size: 20px;
+        button {
+            background: #8b0000;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            font-size: 16px;
+            color: #fff;
             font-weight: bold;
-            color: #ffeaa7;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #b22222;
+        }
+        .result {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            font-size: 20px;
+            color: #d4af37;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        footer {
+            text-align: center;
+            color: #a38976;
+            margin: 30px 0;
+            font-size: 14px;
         }
     </style>
 </head>
 <body>
-
-<div class="container">
-    <h2>Wine Quality Prediction 🍷</h2>
-    <form action="/predict" method="POST">
-        <input type="text" name="fixed_acidity" placeholder="Fixed Acidity" required>
-        <input type="text" name="volatile_acidity" placeholder="Volatile Acidity" required>
-        <input type="text" name="citric_acid" placeholder="Citric Acid" required>
-        <input type="text" name="residual_sugar" placeholder="Residual Sugar" required>
-        <input type="text" name="chlorides" placeholder="Chlorides" required>
-        <input type="text" name="free_sulfur_dioxide" placeholder="Free Sulfur Dioxide" required>
-        <input type="text" name="total_sulfur_dioxide" placeholder="Total Sulfur Dioxide" required>
-        <input type="text" name="density" placeholder="Density" required>
-        <input type="text" name="pH" placeholder="pH Level" required>
-        <input type="text" name="sulphates" placeholder="Sulphates" required>
-        <input type="text" name="alcohol" placeholder="Alcohol %" required>
-        <button type="submit">Predict Quality</button>
-    </form>
-
-    {% if prediction_text %}
-    <div class="result">
-        {{ prediction_text }}
+    <div class="navbar">
+        🍇 Wine Type Prediction System 🍷
     </div>
-    {% endif %}
-</div>
 
+    <div class="container">
+        <h2>Enter Wine Chemical Properties</h2>
+        <form action="/predict" method="POST">
+            {% for col in ['fixed_acidity','volatile_acidity','citric_acid','residual_sugar','chlorides','free_sulfur_dioxide','total_sulfur_dioxide','density','pH','sulphates','alcohol','quality'] %}
+            <label>{{ col.replace('_',' ').title() }}</label>
+            <input type="number" step="any" name="{{ col }}" required>
+            {% endfor %}
+            <button type="submit">Predict Wine Type 🍷</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result">
+            {{ prediction_text }}
+        </div>
+        {% endif %}
+    </div>
+
+    <footer>
+        Crafted with 🍷 & ❤️
+    </footer>
 </body>
 </html>
